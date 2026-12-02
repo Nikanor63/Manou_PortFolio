@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --blue: #2854c5;
+  --blue-deep: #193b97;
+  --coral: #ff745f;
+  --cream: #f5f0e6;
+  --ink: #18213a;
+  --muted: #78809a;
+  --line: rgba(245, 240, 230, .16);
+  --surface: #101b38;
+  --surface-2: #172448;
+  --background: #0b1430;
+  --foreground: #f5f0e6;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --background: #f5f0e6;
+  --foreground: #18213a;
+  --muted: #727b90;
+  --line: rgba(24, 33, 58, .15);
+  --surface: #fffdf8;
+  --surface-2: #ebe5d9;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-display);
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-manrope), sans-serif; transition: background .35s ease, color .35s ease; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; font: inherit; }
+h2 em { color: var(--blue); font-family: var(--font-display), Georgia, serif; font-weight: 400; }
+.brand-mark { display: grid; width: 38px; height: 38px; place-items: center; flex: none; border-radius: 50%; background: var(--coral); color: var(--ink); font: italic 24px var(--font-display), Georgia, serif; letter-spacing: -.08em; }
+.status-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral) 15%, transparent); }
+.section-kicker { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.section-title { margin: 15px 0 0; font-size: clamp(36px, 5vw, 62px); font-weight: 500; line-height: 1.04; letter-spacing: -.06em; }
+.about-title { margin-top: 0; font-size: clamp(42px, 6vw, 72px); }
+.contact-title { margin: 20px 0 42px; font-size: clamp(52px, 8vw, 92px); }
+.contact-title em { color: var(--cream); }
+.portrait-frame { padding: 12px 12px 49px; transform: rotate(2deg); box-shadow: 0 32px 80px rgb(0 0 0 / 20%); }
+.portrait-image img { object-fit: cover; object-position: center 32%; filter: saturate(.82); }
+.portrait-caption span:last-child { color: rgb(255 255 255 / 70%); }
+.orbit { pointer-events: none; }
+.floating-star { animation: spin 20s linear infinite; }
+.floating-label { writing-mode: vertical-rl; }
+.scroll-line { display: block; height: 38px; transform-origin: top; border-left: 1px solid var(--coral); animation: scroll 1.8s ease-in-out infinite; }
+.skeleton-line { border-radius: 2px; background: linear-gradient(100deg, var(--surface) 20%, color-mix(in srgb, var(--surface) 65%, var(--blue)) 40%, var(--surface) 60%); background-size: 220% 100%; animation: shimmer 1.15s linear infinite; }
+.loading-progress span { transform: scaleX(0); animation: progress 1.15s ease forwards; }
+.art-shape { position: relative; width: 150px; height: 150px; border: 1px solid currentColor; border-radius: 50%; opacity: .88; }
+.art-shape::before, .art-shape::after { position: absolute; inset: 16px -18px; border: 1px solid currentColor; border-radius: 50%; content: ""; transform: rotate(45deg); }
+.art-shape::after { transform: rotate(-45deg); }
+.art-shape-coral { border-radius: 32% 68% 56% 44% / 43% 38% 62% 57%; animation: morph 8s ease-in-out infinite; }
+
+@keyframes shimmer { to { background-position: -220% 0; } }
+@keyframes progress { to { transform: scaleX(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes scroll { 0%, 100% { transform: scaleY(.45); opacity: .4; } 50% { transform: scaleY(1); opacity: 1; } }
+@keyframes morph { 50% { border-radius: 55% 45% 38% 62% / 61% 45% 55% 39%; transform: rotate(25deg); } }
+
+@media (max-width: 639px) {
+  .brand-mark { width: 34px; height: 34px; }
+  .about-title { font-size: 48px; }
+  .contact-title { margin: 19px 0 42px; font-size: 61px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
