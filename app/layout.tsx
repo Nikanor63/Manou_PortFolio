@@ -8,7 +8,7 @@ const display = DM_Serif_Display({ subsets: ["latin"], weight: "400", variable: 
 export const metadata: Metadata = {
   title: "Portfolio Loua Emmanuel",
   description: "Un portfolio créatif en construction : design, développement web et curiosité.",
-  icons: { icon: "/icon/icone.webp" },
+  icons: { icon: "/icon/icone.png" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
